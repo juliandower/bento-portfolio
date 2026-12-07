@@ -33,7 +33,7 @@ export const wispAnchorProject = {
 
 export const claimberryProject = {
   title: 'Claimberry',
-  href: 'https://claimberry.vercel.app',
+  href: 'https://claimberry.juliandower.com',
   en: {
     description: 'A synthetic pet-insurance claim review workbench with a reproducible evaluation.',
     linkLabel: 'Open Claimberry',
