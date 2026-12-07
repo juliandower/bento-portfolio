@@ -33,7 +33,7 @@ export const wispAnchorProject = {
 
 export const claimberryProject = {
   title: 'Claimberry',
-  href: 'https://claimberry.juliandower.com',
+  href: 'https://claimberry.vercel.app',
   en: {
     description: 'A synthetic pet-insurance claim review workbench with a reproducible evaluation.',
     linkLabel: 'Open Claimberry',
@@ -54,6 +54,10 @@ export const siteCopy = {
     switchLocale: 'Switch to German',
     skip: 'Skip to content',
     viewWork: 'View work',
+    caseTitle: 'Automating lab results at Circle Health',
+    caseProblem: 'A daily manual task meant staff had to retrieve lab results from a legacy portal and share them with therapists.',
+    caseApproach: 'I built a scheduled workflow with Stagehand, Browserbase and Inngest to retrieve the results and notify the team in Slack. I added tests for name parsing and date normalization, including time-zone changes that can shift a date.',
+    caseOutcome: 'The workflow saved 10 hours of manual work per week.',
     bio: 'I build software and make music. A lot of what I love about music and art finds its way into how I design, from rhythm and space to the little details you feel before you notice them. I love a painting that leaves room for your eye to wander, a song that makes you feel something, or a design that just makes sense. I look for that same elegance in software, where one small, well-placed idea can make everything click.',
     cv: 'View my CV',
     email: 'Email',
@@ -83,6 +87,10 @@ export const siteCopy = {
     switchLocale: 'Auf Englisch wechseln',
     skip: 'Zum Inhalt springen',
     viewWork: 'Projekte ansehen',
+    caseTitle: 'Laborergebnisse bei Circle Health automatisieren',
+    caseProblem: 'Das Team musste täglich Laborergebnisse aus einem bestehenden Portal abrufen und an Therapeutinnen und Therapeuten weitergeben.',
+    caseApproach: 'Ich entwickelte einen geplanten Workflow mit Stagehand, Browserbase und Inngest, der die Ergebnisse abruft und das Team in Slack benachrichtigt. Tests für die Namens- und Datumsverarbeitung deckten auch Datumswechsel durch Zeitzonen ab.',
+    caseOutcome: 'Der Workflow sparte zehn Stunden manueller Arbeit pro Woche.',
     bio: 'Ich entwickle Software und mache Musik. Vieles von dem, was ich an Musik und Kunst liebe, fließt in meine Gestaltung ein: Rhythmus, Raum und die kleinen Details, die man spürt, bevor sie einem auffallen. Ich mag Bilder, auf denen der Blick wandern kann, Songs, die etwas in einem auslösen, und Designs, die sich von selbst erklären. Dieselbe Eleganz suche ich in Software, wo eine kleine Idee an der richtigen Stelle alles zusammenbringen kann.',
     cv: 'Mein Lebenslauf',
     email: 'E-Mail',

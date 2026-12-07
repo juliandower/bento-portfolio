@@ -80,6 +80,14 @@ const Home = () => {
       <Hero viewWork={copy.viewWork} />
       <section className="work-section" aria-labelledby="work-title">
         <h2 id="work-title" tabIndex={-1}>{copy.work}</h2>
+        <article className="project case-study">
+          <div className="project-copy">
+            <h3>{copy.caseTitle}</h3>
+            <p>{copy.caseProblem}</p>
+            <p>{copy.caseApproach}</p>
+            <p><strong>{copy.caseOutcome}</strong></p>
+          </div>
+        </article>
         <div className="project-grid">
           {projectEntries.map(([project, Visual]) => (
             <article className="project" key={project.title}>
