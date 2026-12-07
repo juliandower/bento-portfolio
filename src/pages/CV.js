@@ -1,9 +1,9 @@
 import React from 'react';
-import { socialLinks } from '../data/siteContent';
+import { siteCopy, socialLinks } from '../data/siteContent';
 import { useLocale } from '../locale';
 import './CV.css';
 
-const developerRole = { en: 'Full-Stack Web Developer', de: 'Full-Stack-Webentwickler' };
+const developerRole = { en: siteCopy.en.role, de: siteCopy.de.role };
 const capeTown = { en: 'Cape Town, South Africa', de: 'Kapstadt, Südafrika' };
 
 const copy = {
@@ -108,7 +108,7 @@ const skills = [
   },
 ];
 
-function EntryHeading({ organization, formerName, location, start, end, current, locale }) {
+function EntryHeading({ organization, formerName, description, location, start, end, current, locale }) {
   const { formerly, present } = copy[locale];
   const date = start.length === 4 ? start : new Intl.DateTimeFormat(locale, {
     month: 'long',
@@ -125,7 +125,10 @@ function EntryHeading({ organization, formerName, location, start, end, current,
   return (
     <header className="cv-entry-heading">
       <div>
-        <h3>{organization}{formerName && ` (${formerly} ${formerName})`}</h3>
+        <h3>
+          {organization}{formerName && <span className="cv-former-name"> ({formerly} {formerName})</span>}
+        </h3>
+        <p className="cv-entry-role">{description}</p>
         {location && <p className="cv-location">{location[locale]}</p>}
       </div>
       <p className="cv-period">
@@ -150,12 +153,11 @@ export default function CV() {
         </header>
 
         <section className="cv-section" aria-labelledby="cv-experience">
-          <h2 id="cv-experience">{content.experience}</h2>
+          <h2 id="cv-experience" tabIndex={-1}>{content.experience}</h2>
           <div className="cv-entries">
             {experience.map(({ role, contributions, ...heading }) => (
               <div key={heading.organization}>
-                <EntryHeading {...heading} locale={locale} />
-                <p className="cv-entry-role">{role[locale]}</p>
+                <EntryHeading {...heading} description={role[locale]} locale={locale} />
                 <ul className="cv-contributions">
                   {contributions[locale].map(contribution => <li key={contribution}>{contribution}</li>)}
                 </ul>
@@ -184,8 +186,7 @@ export default function CV() {
           <div className="cv-entries">
             {education.map(({ program, ...heading }) => (
               <div key={heading.organization}>
-                <EntryHeading {...heading} locale={locale} />
-                <p className="cv-entry-role">{program[locale]}</p>
+                <EntryHeading {...heading} description={program[locale]} locale={locale} />
               </div>
             ))}
           </div>

@@ -8,9 +8,10 @@ import CV from './pages/CV';
 import Home from './pages/Home';
 
 const navItems = [
-  { label: 'home', anchor: 'home' },
-  { label: 'work', anchor: 'work-title' },
-  { label: 'contact', anchor: 'contact-title' },
+  { label: 'home', anchor: 'home', to: '/#home' },
+  { label: 'work', anchor: 'work-title', to: '/#work-title' },
+  { label: 'experience', anchor: 'cv', to: '/cv' },
+  { label: 'contact', anchor: 'contact-title', to: '/#contact-title' },
 ] as const;
 const instantScroll = 'instant' as ScrollBehavior;
 
@@ -27,7 +28,7 @@ function SiteNav() {
     if (!work || !contact) return;
 
     // Keep the destination highlighted while an anchor scroll passes other sections.
-    let destination = navItems.find(({ anchor }) => hash === `#${anchor}`)?.anchor;
+    let destination = navItems.find(({ to }) => to === `/${hash}`)?.anchor;
     if (destination) setHomeSection(destination);
 
     let frame = 0;
@@ -67,8 +68,7 @@ function SiteNav() {
     };
   }, [pathname, hash, key]);
 
-  const current = pathname === '/' ? homeSection : pathname === '/contact' ? 'contact-title' : '';
-  const activeIndex = navItems.findIndex(({ anchor }) => anchor === current);
+  const current = pathname === '/' ? homeSection : pathname === '/contact' ? 'contact-title' : pathname === '/cv' ? 'cv' : '';
 
   return (
     <header className="site-header">
@@ -82,13 +82,12 @@ function SiteNav() {
         <span aria-hidden="true" data-current={locale === 'de'}>DE</span>
       </button>
       <nav className="site-nav" aria-label={copy.navigation}>
-        <span
-          className="nav-highlight"
-          aria-hidden="true"
-          style={{ transform: `translateX(${Math.max(0, activeIndex) * 100}%)`, opacity: Number(activeIndex >= 0) }}
-        />
-        {navItems.map(({ label, anchor }) => (
-          <Link key={anchor} to={`/#${anchor}`} aria-current={current === anchor ? 'location' : undefined}>
+        {navItems.map(({ label, anchor, to }) => (
+          <Link
+            key={anchor}
+            to={to}
+            aria-current={current === anchor ? (anchor === 'cv' ? 'page' : 'location') : undefined}
+          >
             {copy[label]}
           </Link>
         ))}

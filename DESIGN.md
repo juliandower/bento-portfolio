@@ -8,4 +8,4 @@ A luminous, atmospheric portfolio inspired by clear skies, sculptural cloud form
 - Manrope is the single type family. Large, tightly composed names contrast with small, precise navigation and generous body copy.
 - Translucent navigation and controls use soft highlights, subtle blur and rounded silhouettes to suggest glass. Project illustrations remain explicitly labelled as illustrative.
 - Procedural clouds respond to pointer and scroll movement; atmospheric effects respect reduced-motion preferences. All content and navigation remain usable if graphics are unavailable.
-- Desktop uses a spacious full-height opening and a two-column project gallery. Narrow screens stack the work and preserve readable spacing and touch targets.
+- Desktop uses a full-height opening and three aligned project cards. Tablets pair each preview with its description, and phones stack them.

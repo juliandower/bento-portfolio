@@ -2,7 +2,6 @@ export const socialLinks = {
   email: 'mailto:dower.julian@gmail.com',
   github: 'https://github.com/juliandower',
   linkedin: 'https://www.linkedin.com/in/julian-dower',
-  soundcloud: 'https://soundcloud.com/yungjuan420',
 };
 
 export const featuredProject = {
@@ -48,6 +47,8 @@ export const siteCopy = {
   en: {
     home: 'Home',
     work: 'Work',
+    experience: 'CV',
+    role: 'Full-Stack Web Developer',
     about: 'About',
     contact: 'Contact',
     navigation: 'Primary navigation',
@@ -57,7 +58,8 @@ export const siteCopy = {
     caseTitle: 'Automating lab results at Circle Health',
     caseProblem: 'A daily manual task meant staff had to retrieve lab results from a legacy portal and share them with therapists.',
     caseApproach: 'I built a scheduled workflow with Stagehand, Browserbase and Inngest to retrieve the results and notify the team in Slack. I added tests for name parsing and date normalization, including time-zone changes that can shift a date.',
-    caseOutcome: 'The workflow saved 10 hours of manual work per week.',
+    caseOutcome: 'Saved 10 hours of manual work per week.',
+    caseLink: 'View experience',
     bio: 'I build software and make music. A lot of what I love about music and art finds its way into how I design, from rhythm and space to the little details you feel before you notice them. I love a painting that leaves room for your eye to wander, a song that makes you feel something, or a design that just makes sense. I look for that same elegance in software, where one small, well-placed idea can make everything click.',
     cv: 'View my CV',
     email: 'Email',
@@ -67,20 +69,27 @@ export const siteCopy = {
     illustration: 'Illustrative interface',
     quiz: {
       alt: 'Example wissenwert screen with a finance question, three answers, and a confidence slider.',
-      round: 'Round 4',
       question: 'Which signal points to a tightening monetary policy?',
       answers: ['Falling base rates', 'Rising base rates', 'Wider money supply'],
       confidence: 'Confidence',
     },
     map: {
       alt: 'Example wisp-anchor mind map linking a product idea to audience, energy, format, and friction.',
-      label: 'Voice to mind map',
       nodes: ['Product', 'direction', 'Audience', 'Energy', 'Format', 'Friction', 'Who?', 'Why?'],
+    },
+    claim: {
+      alt: 'Example Claimberry review showing a fictional claim and the evidence available for review.',
+      title: 'Claim details',
+      summary: 'Veterinary visit',
+      evidence: 'Evidence',
+      items: ['Itemized invoice', 'Clinical notes'],
     },
   },
   de: {
     home: 'Start',
     work: 'Projekte',
+    experience: 'CV',
+    role: 'Full-Stack-Webentwickler',
     about: 'Über mich',
     contact: 'Kontakt',
     navigation: 'Hauptnavigation',
@@ -90,7 +99,8 @@ export const siteCopy = {
     caseTitle: 'Laborergebnisse bei Circle Health automatisieren',
     caseProblem: 'Das Team musste täglich Laborergebnisse aus einem bestehenden Portal abrufen und an Therapeutinnen und Therapeuten weitergeben.',
     caseApproach: 'Ich entwickelte einen geplanten Workflow mit Stagehand, Browserbase und Inngest, der die Ergebnisse abruft und das Team in Slack benachrichtigt. Tests für die Namens- und Datumsverarbeitung deckten auch Datumswechsel durch Zeitzonen ab.',
-    caseOutcome: 'Der Workflow sparte zehn Stunden manueller Arbeit pro Woche.',
+    caseOutcome: 'Sparte zehn Stunden manueller Arbeit pro Woche.',
+    caseLink: 'Berufserfahrung ansehen',
     bio: 'Ich entwickle Software und mache Musik. Vieles von dem, was ich an Musik und Kunst liebe, fließt in meine Gestaltung ein: Rhythmus, Raum und die kleinen Details, die man spürt, bevor sie einem auffallen. Ich mag Bilder, auf denen der Blick wandern kann, Songs, die etwas in einem auslösen, und Designs, die sich von selbst erklären. Dieselbe Eleganz suche ich in Software, wo eine kleine Idee an der richtigen Stelle alles zusammenbringen kann.',
     cv: 'Mein Lebenslauf',
     email: 'E-Mail',
@@ -100,15 +110,20 @@ export const siteCopy = {
     illustration: 'Beispielansicht',
     quiz: {
       alt: 'Beispielansicht von wissenwert mit einer Finanzfrage, drei Antworten und einem Regler für die Antwortsicherheit.',
-      round: 'Runde 4',
       question: 'Was deutet auf eine straffere Geldpolitik hin?',
       answers: ['Sinkende Leitzinsen', 'Steigende Leitzinsen', 'Wachsende Geldmenge'],
       confidence: 'Sicherheit',
     },
     map: {
       alt: 'Beispiel-Mindmap von wisp-anchor, die eine Produktidee mit Zielgruppe, Energie, Format und Hürden verbindet.',
-      label: 'Von Sprache zur Mindmap',
       nodes: ['Produkt-', 'richtung', 'Zielgruppe', 'Energie', 'Format', 'Hürden', 'Wer?', 'Warum?'],
+    },
+    claim: {
+      alt: 'Beispielansicht eines fiktiven Versicherungsfalls mit den Unterlagen zur Prüfung.',
+      title: 'Falldetails',
+      summary: 'Tierarztbesuch',
+      evidence: 'Unterlagen',
+      items: ['Detaillierte Rechnung', 'Behandlungsnotizen'],
     },
   },
 };

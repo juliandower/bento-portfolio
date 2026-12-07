@@ -1,5 +1,5 @@
 .hero-stage:has(.atmosphere--front.atmosphere--ready) {
-  --cloud-travel: clamp(340px, 62svh, 600px);
+  --cloud-travel: clamp(160px, 36svh, 340px);
 }
 
 .hero-stage::after {
@@ -65,7 +65,7 @@
   visibility: visible;
 }
 
-.hero h1 {
+.hero-heading {
   opacity: var(--name-visibility, 1);
 }
 
@@ -99,7 +99,7 @@
   outline-color: white;
 }
 
-.hero:focus-within h1 {
+.hero:focus-within .hero-heading {
   opacity: 1;
 }
 
@@ -116,7 +116,7 @@
     position: relative;
   }
 
-  .hero h1 {
+  .hero-heading {
     opacity: 1;
   }
 }

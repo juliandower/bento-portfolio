@@ -76,13 +76,18 @@
 .cv-section h2 {
   margin: 0;
   color: #225d83;
-  font-size: 1.05rem;
+  font-size: clamp(1.05rem, 1.9vw, 1.3rem);
   line-height: 1.45;
 }
 
 .cv-entries {
   display: grid;
-  gap: 1.8rem;
+  gap: 1.15rem;
+}
+
+.cv-entries > div + div {
+  padding-top: 1.15rem;
+  border-top: 1px solid #dceaf2;
 }
 
 .cv-entry-heading {
@@ -95,9 +100,15 @@
 
 .cv-entry-heading h3 {
   margin: 0;
-  font-size: 1.16rem;
+  font-size: 1.22rem;
   font-weight: 800;
   line-height: 1.4;
+}
+
+.cv-former-name {
+  color: #426581;
+  font-size: .85rem;
+  font-weight: 650;
 }
 
 .cv-location,
@@ -112,13 +123,14 @@
 }
 
 .cv-entry-role {
-  margin: .45rem 0 0;
+  margin: .15rem 0 0;
+  line-height: 1.45;
   font-weight: 700;
 }
 
 .cv-contributions {
   max-width: 65ch;
-  margin: .5rem 0 0;
+  margin: .7rem 0 0;
   padding-inline-start: 1.1rem;
 }
 
@@ -165,6 +177,10 @@
 @media (max-width: 500px) {
   .cv-entry-heading {
     display: grid;
+  }
+
+  .cv-period {
+    margin-top: .35rem;
   }
 
   .cv-skills {

@@ -327,7 +327,7 @@ function animateCloud(canvas, title, rear, front) {
     // Close the last gaps left by wisps when the front bank reaches the name.
     const nameVisibility = Math.round((1 - ease(.66, .83, passage)) * 100) / 100;
     if (nameVisibility !== lastNameVisibility) {
-      title.style.setProperty('--name-visibility', nameVisibility);
+      hero.style.setProperty('--name-visibility', nameVisibility);
       lastNameVisibility = nameVisibility;
     }
     const cloudCover = Math.round(passage * 100) / 100;
@@ -382,7 +382,7 @@ function animateCloud(canvas, title, rear, front) {
 
   return () => {
     cancelAnimationFrame(frame);
-    title.style.removeProperty('--name-visibility');
+    hero.style.removeProperty('--name-visibility');
     hero.style.removeProperty('--cloud-cover');
     intersection?.disconnect();
     resize?.disconnect();

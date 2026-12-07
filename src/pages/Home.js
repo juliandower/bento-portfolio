@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { FaArrowDown, FaArrowRight, FaArrowUp, FaArrowUpRightFromSquare } from 'react-icons/fa6';
+import { FaArrowDown, FaArrowRight, FaArrowUp, FaArrowUpRightFromSquare, FaCheck } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 import { claimberryProject, featuredProject, siteCopy, socialLinks, wispAnchorProject } from '../data/siteContent';
 import Atmosphere from '../Atmosphere';
@@ -14,8 +14,7 @@ const ProjectLink = ({ project, label }) => (
 
 const QuizVisual = ({ copy }) => (
   <figure className="project-preview quiz-preview">
-    <div className="quiz-visual" role="img" aria-label={copy.quiz.alt}>
-      <div className="visual-topline"><strong>wissenwert</strong><span>{copy.quiz.round}</span></div>
+    <div className="project-visual quiz-visual" role="img" aria-label={copy.quiz.alt}>
       <div className="quiz-content">
         <p>{copy.quiz.question}</p>
         <div className="quiz-options">
@@ -32,9 +31,8 @@ const QuizVisual = ({ copy }) => (
 
 const MapVisual = ({ copy }) => (
   <figure className="project-preview map-preview">
-    <div className="map-visual" role="img" aria-label={copy.map.alt}>
-      <div className="visual-topline"><strong>wisp-anchor</strong><span>{copy.map.label}</span></div>
-      <svg viewBox="0 0 720 440" className="map-svg" aria-hidden="true">
+    <div className="project-visual map-visual" role="img" aria-label={copy.map.alt}>
+      <svg viewBox="68 52 620 344" className="map-svg" aria-hidden="true">
         <g className="map-lines"><path d="M360 220C275 220 285 113 188 113" /><path d="M360 220C462 220 456 112 558 112" /><path d="M360 220C465 220 470 325 565 325" /><path d="M360 220C275 220 280 337 182 337" /><path d="M188 113C105 113 102 153 102 197" /><path d="M565 325C655 325 654 283 654 241" /></g>
         <g className="map-nodes">
           <g transform="translate(360 220)"><circle r="64" /><text textAnchor="middle" y="-5">{copy.map.nodes[0]}</text><text textAnchor="middle" y="17">{copy.map.nodes[1]}</text></g>
@@ -51,7 +49,27 @@ const MapVisual = ({ copy }) => (
   </figure>
 );
 
-const Hero = ({ viewWork }) => {
+const ClaimVisual = ({ copy }) => (
+  <figure className="project-preview claim-preview">
+    <div className="project-visual claim-visual" role="img" aria-label={copy.claim.alt}>
+      <div className="claim-header">
+        <strong>{copy.claim.title}</strong>
+        <span>{copy.claim.summary}</span>
+      </div>
+      <div className="claim-evidence">
+        <strong>{copy.claim.evidence}</strong>
+        <ul>
+          {copy.claim.items.map(item => (
+            <li key={item}><FaCheck aria-hidden="true" />{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <figcaption>{copy.illustration}</figcaption>
+  </figure>
+);
+
+const Hero = ({ viewWork, role }) => {
   const titleRef = useRef(null);
 
   return (
@@ -59,7 +77,10 @@ const Hero = ({ viewWork }) => {
       <section className="hero" aria-labelledby="hero-title">
         <Atmosphere titleRef={titleRef} />
         <div className="hero-copy">
-          <h1 id="hero-title" ref={titleRef}>Julian<br />Dower<span>.</span></h1>
+          <div className="hero-heading">
+            <h1 id="hero-title" ref={titleRef}>Julian<br />Dower</h1>
+            <p>{role}</p>
+          </div>
           <Link to="/#work-title" className="hero-button">
             {viewWork} <FaArrowDown aria-hidden="true" />
           </Link>
@@ -69,7 +90,11 @@ const Hero = ({ viewWork }) => {
   );
 };
 
-const projectEntries = [[featuredProject, QuizVisual], [wispAnchorProject, MapVisual]];
+const projectEntries = [
+  [featuredProject, QuizVisual],
+  [wispAnchorProject, MapVisual],
+  [claimberryProject, ClaimVisual],
+];
 
 const Home = () => {
   const { locale } = useLocale();
@@ -77,15 +102,20 @@ const Home = () => {
 
   return (
     <div className="home-page">
-      <Hero viewWork={copy.viewWork} />
+      <Hero viewWork={copy.viewWork} role={copy.role} />
       <section className="work-section" aria-labelledby="work-title">
         <h2 id="work-title" tabIndex={-1}>{copy.work}</h2>
-        <article className="project case-study">
-          <div className="project-copy">
+        <article className="case-study">
+          <div className="case-heading">
             <h3>{copy.caseTitle}</h3>
+            <p className="case-outcome">{copy.caseOutcome}</p>
+          </div>
+          <div className="case-details">
             <p>{copy.caseProblem}</p>
             <p>{copy.caseApproach}</p>
-            <p><strong>{copy.caseOutcome}</strong></p>
+            <Link to="/cv#cv-experience" className="project-link">
+              {copy.caseLink} <FaArrowRight aria-hidden="true" />
+            </Link>
           </div>
         </article>
         <div className="project-grid">
@@ -99,13 +129,6 @@ const Home = () => {
               </div>
             </article>
           ))}
-          <article className="project claimberry-project">
-            <div className="project-copy">
-              <h3>{claimberryProject.title}</h3>
-              <p className="project-description">{claimberryProject[locale].description}</p>
-              <ProjectLink project={claimberryProject} label={claimberryProject[locale].linkLabel} />
-            </div>
-          </article>
         </div>
       </section>
 
@@ -127,7 +150,6 @@ const Home = () => {
             <div>
               <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href={socialLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href={socialLinks.soundcloud} target="_blank" rel="noopener noreferrer">SoundCloud</a>
               <Link to="/contact">{copy.contactDetails}</Link>
               <Link to="/#home" className="back-to-top" aria-label={copy.backToTop}><FaArrowUp aria-hidden="true" /></Link>
             </div>

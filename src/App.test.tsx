@@ -84,7 +84,7 @@ describe('App routes', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /julian dower/i,
+        name: 'Julian Dower',
       })
     ).toBeInTheDocument();
     expect(screen.getAllByText(/julian dower/i).length).toBeGreaterThan(0);
@@ -94,6 +94,11 @@ describe('App routes', () => {
     expect(
       screen.getByRole('link', { name: /open wisp-anchor/i })
     ).toHaveAttribute('href', 'https://wisp-anchor.juliandower.com');
+    expect(
+      screen.getByRole('link', { name: 'Open Claimberry' })
+    ).toHaveAttribute('href', 'https://claimberry.juliandower.com');
+    expect(screen.getByRole('link', { name: 'CV' })).toHaveAttribute('href', '/cv');
+    expect(screen.queryByRole('link', { name: /soundcloud/i })).not.toBeInTheDocument();
   });
 
   test('redirects /portfolio to the home experience', () => {
@@ -121,6 +126,7 @@ describe('App routes', () => {
     expect(
       screen.getByRole('link', { name: /email dower\.julian@gmail\.com/i })
     ).toHaveAttribute('href', 'mailto:dower.julian@gmail.com');
+    expect(screen.queryByRole('link', { name: /soundcloud/i })).not.toBeInTheDocument();
   });
 
   test('defaults to German for a German-speaking region and remembers a manual override', () => {
