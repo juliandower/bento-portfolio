@@ -31,6 +31,19 @@ export const wispAnchorProject = {
   },
 };
 
+export const claimberryProject = {
+  title: 'Claimberry',
+  href: 'https://claimberry.juliandower.com',
+  en: {
+    description: 'A synthetic pet-insurance claim review workbench with a reproducible evaluation.',
+    linkLabel: 'Open Claimberry',
+  },
+  de: {
+    description: 'Eine Arbeitsoberfläche zur Prüfung fiktiver Tierversicherungsfälle mit nachvollziehbarer Auswertung.',
+    linkLabel: 'Claimberry öffnen',
+  },
+};
+
 export const siteCopy = {
   en: {
     home: 'Home',

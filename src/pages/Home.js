@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { FaArrowDown, FaArrowRight, FaArrowUp, FaArrowUpRightFromSquare } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
-import { featuredProject, siteCopy, socialLinks, wispAnchorProject } from '../data/siteContent';
+import { claimberryProject, featuredProject, siteCopy, socialLinks, wispAnchorProject } from '../data/siteContent';
 import Atmosphere from '../Atmosphere';
 import ContactOrb from '../ContactOrb';
 import { useLocale } from '../locale';
@@ -91,6 +91,13 @@ const Home = () => {
               </div>
             </article>
           ))}
+          <article className="project claimberry-project">
+            <div className="project-copy">
+              <h3>{claimberryProject.title}</h3>
+              <p className="project-description">{claimberryProject[locale].description}</p>
+              <ProjectLink project={claimberryProject} label={claimberryProject[locale].linkLabel} />
+            </div>
+          </article>
         </div>
       </section>
 

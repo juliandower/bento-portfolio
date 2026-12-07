@@ -202,6 +202,12 @@
 
 .project-preview{position:relative;margin:0;padding:2rem 2rem 1rem;min-height:370px;display:flex;flex-direction:column;justify-content:center}.quiz-preview{background:linear-gradient(135deg,#a9dff4,#63acd6 60%,#c5edf8)}.map-preview{background:linear-gradient(135deg,#a6d9ee,#7ab7dc 55%,#d3edf6)}.project-preview figcaption{margin-top:.8rem;color:#245f83;font-size:.65rem;text-align:right}.quiz-visual,.map-visual{overflow:hidden;border:1px solid #ffffffba;border-radius:14px;background:linear-gradient(145deg,#f5fcffdc,#d9eff9a8);box-shadow:0 20px 45px #174f7d33,inset 0 1px 2px #fff;color:#164b6b}.visual-topline{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.3rem;border-bottom:1px solid #8bbbd280}.visual-topline strong{font-size:.8rem}.visual-topline>span{font-size:.68rem;color:#56829a}.quiz-content{padding:1.3rem}.quiz-content>p{max-width:24ch;margin:0 0 1rem;font-size:clamp(1rem,1.3vw,1.25rem);font-weight:700;line-height:1.4}.quiz-options{display:grid;gap:.45rem}.quiz-options>span{display:flex;justify-content:space-between;padding:.7rem .8rem;border:1px solid #a9d2e3;border-radius:7px;color:#568097;font-size:.7rem}.quiz-options .is-selected{border-color:#3299cc;background:#d3f2ff;color:#126b9c;font-weight:700}.quiz-options svg{width:.7rem}.confidence-scale{display:flex;align-items:center;gap:.8rem;padding:1rem 1.3rem;border-top:1px solid #a9d2e3;font-size:.65rem}.confidence-scale>span{color:#568097}.scale-track{flex:1;height:3px;background:#b2d6e6}.scale-track i{display:block;width:72%;height:100%;background:#2c9ed3}.map-svg{width:100%;max-height:270px}.map-lines path{fill:none;stroke:#6aaccf;stroke-width:2}.map-nodes circle{fill:#e5f6fc;stroke:#84bed9;stroke-width:1}.map-nodes g:first-child circle{fill:#3e9fcc;stroke:#3e9fcc}.map-nodes text{fill:#285e79;font-family:var(--sans);font-size:14px;font-weight:700}.map-nodes g:first-child text{fill:white}.map-nodes g:nth-last-child(-n+2) text{font-size:12px}
 
+.claimberry-project {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  display: block;
+}
+
 .project-copy {
   padding: clamp(1.2rem, 3vw, 2.2rem);
 }

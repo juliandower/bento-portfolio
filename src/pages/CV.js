@@ -8,7 +8,7 @@ const capeTown = { en: 'Cape Town, South Africa', de: 'Kapstadt, Südafrika' };
 
 const copy = {
   en: {
-    summary: 'I build AI-enabled SaaS for healthcare practice management with React, Node.js, and PostgreSQL. My work spans feature delivery, debugging, and direct collaboration with product teams and users. I’m open to on-site or hybrid roles in Germany and Austria and willing to relocate.',
+    summary: 'Full-stack developer based in Innsbruck, building software with React, Node.js, and PostgreSQL. I have delivered healthcare SaaS features, browser automation, and data workflows, working closely with product teams and users. Open to remote roles and on-site work in Innsbruck, with occasional travel to Vienna or Munich.',
     experience: 'Experience',
     skills: 'Core skills',
     education: 'Education',
@@ -20,7 +20,7 @@ const copy = {
     present: 'Present',
   },
   de: {
-    summary: 'Ich entwickle KI-gestützte SaaS-Software zur Praxisverwaltung mit React, Node.js und PostgreSQL. Ich setze neue Funktionen um, behebe Fehler und arbeite direkt mit Produktteams und Anwendern zusammen. Ich bin offen für Stellen vor Ort oder im Hybridmodell in Deutschland und Österreich und bereit, dafür umzuziehen.',
+    summary: 'Full-Stack-Entwickler in Innsbruck mit Erfahrung in React, Node.js und PostgreSQL. Ich habe Funktionen, Browser-Automatisierung und Datenabläufe für Gesundheitssoftware entwickelt und dabei eng mit Produktteams und Anwendern zusammengearbeitet. Offen für Remote-Arbeit und Stellen vor Ort in Innsbruck sowie gelegentliche Reisen nach Wien oder München.',
     experience: 'Berufserfahrung',
     skills: 'Fachkenntnisse',
     education: 'Ausbildung',
@@ -39,17 +39,17 @@ const experience = [
     location: { en: 'Berlin, Germany', de: 'Berlin, Deutschland' },
     role: developerRole,
     start: '2025-05',
-    current: true,
+    end: '2026-09',
     contributions: {
       en: [
-        'Build and maintain React, Node.js, and PostgreSQL features for an AI-enabled SaaS practice management platform.',
-        'Turn user needs and operational pain points into fixes and product improvements in a small forward-deployed team.',
-        'Triage, debug, and resolve bugs across frontend, backend, and database workflows while supporting rapid product iteration.',
+        'Built a daily Stagehand and Browserbase workflow to retrieve lab results from a legacy portal and notify the team in Slack, saving 10 hours of manual work per week.',
+        'Designed, built, tested, and launched a duplicate-record merge feature using React, Next.js, Supabase, and Inngest.',
+        'Led the redesign of the SaaS product for multiple organizations and added tests for isolation between organizations.',
       ],
       de: [
-        'Entwickle und warte Funktionen für eine KI-gestützte SaaS-Plattform zur Praxisverwaltung mit React, Node.js und PostgreSQL.',
-        'Setze in einem kleinen, nutzernahen Team Anforderungen und Probleme aus dem Praxisalltag in Fehlerkorrekturen und Produktverbesserungen um.',
-        'Priorisiere, analysiere und behebe Fehler in Frontend, Backend und Datenbank und unterstütze kurze Entwicklungszyklen.',
+        'Entwickelte einen täglichen Stagehand- und Browserbase-Workflow zum Abruf von Laborergebnissen aus einem bestehenden Portal und zur Benachrichtigung des Teams in Slack. Der Ablauf sparte zehn Stunden manueller Arbeit pro Woche.',
+        'Entwarf, entwickelte, testete und veröffentlichte eine Funktion zum Zusammenführen doppelter Datensätze mit React, Next.js, Supabase und Inngest.',
+        'Leitete die Umstellung des SaaS-Produkts auf mehrere Organisationen und ergänzte Tests zur Trennung der Organisationsdaten.',
       ],
     },
   },
@@ -108,13 +108,19 @@ const skills = [
   },
 ];
 
-function EntryHeading({ organization, formerName, location, start, current, locale }) {
+function EntryHeading({ organization, formerName, location, start, end, current, locale }) {
   const { formerly, present } = copy[locale];
   const date = start.length === 4 ? start : new Intl.DateTimeFormat(locale, {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(start));
+
+  const endDate = end && new Intl.DateTimeFormat(locale, {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(end));
 
   return (
     <header className="cv-entry-heading">
@@ -123,7 +129,7 @@ function EntryHeading({ organization, formerName, location, start, current, loca
         {location && <p className="cv-location">{location[locale]}</p>}
       </div>
       <p className="cv-period">
-        <time dateTime={start}>{date}</time>{current && ` – ${present}`}
+        <time dateTime={start}>{date}</time>{end && <> – <time dateTime={end}>{endDate}</time></>}{current && ` – ${present}`}
       </p>
     </header>
   );
