@@ -97,6 +97,9 @@ describe('App routes', () => {
     expect(
       screen.getByRole('link', { name: 'Open Claimberry' })
     ).toHaveAttribute('href', 'https://claimberry.juliandower.com');
+    expect(
+      screen.getByRole('link', { name: 'Open Snowarc' })
+    ).toHaveAttribute('href', 'https://snowarc.juliandower.com');
     expect(screen.getByRole('link', { name: 'CV' })).toHaveAttribute('href', '/cv');
     expect(screen.queryByRole('link', { name: /soundcloud/i })).not.toBeInTheDocument();
   });
@@ -138,6 +141,9 @@ describe('App routes', () => {
 
     expect(document.documentElement).toHaveAttribute('lang', 'de');
     expect(screen.getByRole('heading', { name: 'Projekte' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Snowarc öffnen' })
+    ).toHaveAttribute('href', 'https://snowarc.juliandower.com');
 
     fireEvent.click(screen.getByRole('button', { name: 'Auf Englisch wechseln' }));
     expect(document.documentElement).toHaveAttribute('lang', 'en');

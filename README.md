@@ -1,6 +1,11 @@
 # Portfolio
 
-Julian Dower’s portfolio features [wissenwert](https://wissenwert.juliandower.com), a finance quiz, and [wisp-anchor](https://wisp-anchor.juliandower.com), a voice-to-mind-map tool.
+Julian Dower’s portfolio presents four projects in English and German.
+
+- [wissenwert](https://wissenwert.juliandower.com) is a finance quiz.
+- [wisp-anchor](https://wisp-anchor.juliandower.com) turns spoken ideas into mind maps.
+- [Claimberry](https://claimberry.juliandower.com) lets reviewers explore fictional pet insurance claims.
+- [Snowarc](https://snowarc.juliandower.com) simulates a camera drone following a snowboarder in 3D.
 
 ## Scripts
 

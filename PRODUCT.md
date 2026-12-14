@@ -18,7 +18,7 @@ Existing React app with home, /portfolio redirect, CV, and contact routes. Prese
 Julian requests a clean, modern portfolio inspired by Frutiger Aero: realistic clouds, sky blues, liquid glass and atmospheric graphical effects. Keep the work easy to scan and preserve concise factual copy.
 
 ## Evidence on Hand
-src/data/siteContent.js contains descriptions and links for wissenwert, wisp-anchor, and Claimberry, plus the Circle Health case study and creative interests. Do not invent employment history, credentials, results or testimonials.
+src/data/siteContent.js contains descriptions and links for wissenwert, wisp-anchor, Claimberry and Snowarc, plus the Circle Health case study and creative interests. Do not invent employment history, credentials, results or testimonials.
 
 ## Product Principles
 Make projects easy for hiring teams to scan. Use concise factual descriptions. Keep contact and live work accessible.

@@ -209,7 +209,7 @@
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--work-gap);
 }
 
@@ -257,6 +257,11 @@
 .claim-preview {
   --preview-light: #fcf0f3;
   --preview-deep: #eaccd9;
+}
+
+.snowarc-preview {
+  --preview-light: #d3f1fa;
+  --preview-deep: #a4d5e0;
 }
 
 .project-preview figcaption {

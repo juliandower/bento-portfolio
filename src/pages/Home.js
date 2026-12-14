@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { FaArrowDown, FaArrowRight, FaArrowUp, FaArrowUpRightFromSquare, FaCheck } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
-import { claimberryProject, featuredProject, siteCopy, socialLinks, wispAnchorProject } from '../data/siteContent';
+import { claimberryProject, featuredProject, siteCopy, snowarcProject, socialLinks, wispAnchorProject } from '../data/siteContent';
 import Atmosphere from '../Atmosphere';
 import ContactOrb from '../ContactOrb';
 import { useLocale } from '../locale';
@@ -69,6 +69,55 @@ const ClaimVisual = ({ copy }) => (
   </figure>
 );
 
+const SnowarcVisual = ({ copy }) => (
+  <figure className="project-preview snowarc-preview">
+    <svg className="project-visual" viewBox="0 0 384 208" role="img" aria-label={copy.snowarc.alt}>
+      <defs>
+        <linearGradient id="snowarc-sky" x2="0" y2="1">
+          <stop stopColor="#79c5ee" />
+          <stop offset="1" stopColor="#e9faff" />
+        </linearGradient>
+        <g id="snowarc-pine">
+          <path fill="#256981" d="M0 -64L-10 -38H-6L-14 -23H-9L-18 -4H18L9 -23H14L6 -38H10Z" />
+          <path fill="#e1f6ff" d="M0 -64L-10 -38L0 -44L10 -38ZM-6 -38L-14 -23L0 -30L14 -23L6 -38L8 -31L0 -35L-8 -31Z" />
+        </g>
+      </defs>
+      <rect width="384" height="118" fill="url(#snowarc-sky)" />
+      <circle cx="305" cy="39" r="20" fill="#fffdf3" />
+      <path fill="#9ac8de" d="M0 64L43 32L121 80L179 43L246 84L319 49L341 59L384 26V136H0Z" />
+      <path fill="#f3fcff" d="M76 104L147 56L164 61L215 16L286 78L308 69L384 111V208H0V87Z" />
+      <path fill="#b4d7e9" d="M215 16L205 49L215 46L188 90L243 65L286 78ZM147 56L136 82L164 61ZM308 69L298 87L372 105Z" />
+      <path fill="#cee7f3" d="M0 80Q125 83 263 113L384 86V208H0Z" />
+      <path fill="#f8fdff" d="M0 117Q158 77 384 153V208H0Z" />
+      <use href="#snowarc-pine" transform="translate(82 111) scale(.43)" />
+      <use href="#snowarc-pine" transform="translate(57 126) scale(.72)" />
+      <use href="#snowarc-pine" transform="translate(22 145) scale(1.15)" />
+      <use href="#snowarc-pine" transform="translate(313 125) scale(.62)" />
+      <use href="#snowarc-pine" transform="translate(338 140) scale(.9)" />
+      <use href="#snowarc-pine" transform="translate(375 157) scale(1.4)" />
+      <path fill="#c4e3f2" d="M95 105C213 115 41 142 224 155C64 133 232 114 95 105" />
+      <path fill="none" stroke="#f96b36" strokeWidth="2.5" strokeDasharray="7 5" d="M245 155C346 158 325 189 158 212" />
+      <g transform="translate(104 54) rotate(8)" fill="#123d59" stroke="#123d59" strokeLinecap="round">
+        <path d="M-25 -9L27 5M25 -9L-27 5" fill="none" strokeWidth="4" />
+        <path d="M-38 -12H-12M12 -12H38M-42 2H-12M12 2H42" strokeWidth="3" />
+        <rect x="-14" y="-6" width="28" height="13" rx="6" />
+        <circle cx="3" cy="8" r="6" fill="#93ebff" strokeWidth="3" />
+        <path d="M3 9L111 51" fill="none" stroke="#0a91a8" strokeWidth="2" strokeDasharray="5 6" />
+      </g>
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M199 149Q202 154 211 154L248 152Q256 152 259 146" stroke="#134665" strokeWidth="5" />
+        <path d="M216 150L219 141L228 133L242 140L238 149" stroke="#143b5a" strokeWidth="8" />
+        <path d="M226 130L237 115" stroke="#f35622" strokeWidth="16" />
+        <path d="M208 126L222 119L237 116L248 124L260 121" stroke="#fa6c33" strokeWidth="7" />
+        <circle cx="243" cy="103" r="9" fill="#133d59" />
+        <path d="M244 103H251" stroke="#8ae3ff" strokeWidth="4" />
+        <path d="M187 99V85H201M258 85H272V99M272 150V164H258M201 164H187V150" stroke="#00829c" strokeWidth="2.5" />
+      </g>
+    </svg>
+    <figcaption>{copy.illustration}</figcaption>
+  </figure>
+);
+
 const Hero = ({ viewWork, role }) => {
   const titleRef = useRef(null);
 
@@ -94,6 +143,7 @@ const projectEntries = [
   [featuredProject, QuizVisual],
   [wispAnchorProject, MapVisual],
   [claimberryProject, ClaimVisual],
+  [snowarcProject, SnowarcVisual],
 ];
 
 const Home = () => {

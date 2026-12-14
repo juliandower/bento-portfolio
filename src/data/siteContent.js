@@ -43,6 +43,19 @@ export const claimberryProject = {
   },
 };
 
+export const snowarcProject = {
+  title: 'Snowarc',
+  href: 'https://snowarc.juliandower.com',
+  en: {
+    description: 'Follow a snowboarder down the mountain and experiment with drone camera angles in 3D.',
+    linkLabel: 'Open Snowarc',
+  },
+  de: {
+    description: 'Begleite einen Snowboarder ins Tal und teste in 3D verschiedene Kamerawinkel der Drohne.',
+    linkLabel: 'Snowarc öffnen',
+  },
+};
+
 export const siteCopy = {
   en: {
     home: 'Home',
@@ -67,6 +80,9 @@ export const siteCopy = {
     contactDetails: 'Contact details',
     backToTop: 'Back to top',
     illustration: 'Illustrative interface',
+    snowarc: {
+      alt: 'A drone tracks a snowboarder carving a turn between alpine pines.',
+    },
     quiz: {
       alt: 'Example wissenwert screen with a finance question, three answers, and a confidence slider.',
       question: 'Which signal points to a tightening monetary policy?',
@@ -108,6 +124,9 @@ export const siteCopy = {
     contactDetails: 'Kontaktdaten',
     backToTop: 'Nach oben',
     illustration: 'Beispielansicht',
+    snowarc: {
+      alt: 'Eine Drohne folgt einem Snowboarder durch eine Kurve zwischen verschneiten Kiefern.',
+    },
     quiz: {
       alt: 'Beispielansicht von wissenwert mit einer Finanzfrage, drei Antworten und einem Regler für die Antwortsicherheit.',
       question: 'Was deutet auf eine straffere Geldpolitik hin?',
